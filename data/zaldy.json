@@ -1,0 +1,181 @@
+{
+  "roles": [
+    {
+      "title": "Life at sea",
+      "copy": "A profession connected to the sea — work, travel, and experiences beyond the familiar.",
+      "image": "photo-1578575437130-527eed3abbec",
+      "alt": "A container ship loaded with cargo at a port",
+      "href": "#sea"
+    },
+    {
+      "title": "Family life",
+      "copy": "The people and memories that make every journey meaningful.",
+      "image": "photo-1511895426328-dc8714191300",
+      "alt": "Silhouettes of a group standing together by the sea at sunset",
+      "href": "#family"
+    },
+    {
+      "title": "Content creation",
+      "copy": "Sharing experiences, interests, and everyday stories through digital content.",
+      "image": "photo-1542051841857-5f90071e7989",
+      "alt": "Neon signs lighting a busy city street at night",
+      "href": "#creator"
+    }
+  ],
+  "localPhotos": {
+    "logo": "photos/logo.jpg",
+    "hero": "photos/716551303_27293589786932879_1435707416584364602_n.jpg",
+    "familyGallery": [
+      "photos/817903881_28604378362520675_7351367997867084520_n.jpg",
+      "photos/515505168_24124663117158911_5639363287019671953_n.jpg"
+    ],
+    "adventures": [
+      "photos/746878561_27740080472283806_299173393005546396_n.jpg",
+      "photos/877579501_29174735032151669_5132274467219778395_n.jpg",
+      "photos/670928886_26637024319256099_8720558193631898750_n.jpg",
+      "photos/515493394_24126046443687245_8367207976009883689_n.jpg",
+      "photos/515070993_24119279974363892_8467683792042322251_n.jpg"
+    ],
+    "archive": [
+      "photos/558394374_24879773384981210_6396306056121073541_n.jpg",
+      "photos/539219306_24551354341156451_1866528938177054281_n.jpg",
+      "photos/515938111_24126046377020585_2858962369026434612_n.jpg"
+    ],
+    "closing": "photos/515938111_24126046377020585_2858962369026434612_n.jpg"
+  },
+  "sea": [
+    { "title": "Working water", "image": "photo-1578575437130-527eed3abbec", "alt": "A container ship loaded with cargo at a port" },
+    { "title": "The bow", "image": "photo-1476514525535-07fb3b4ae5f1", "alt": "The bow of a wooden boat pointing down a still lake" },
+    { "title": "Port of call", "image": "photo-1494412574643-ff11b0a5c1c3", "alt": "An aerial view of stacked shipping containers and cranes" },
+    { "title": "Open horizon", "image": "photo-1507525428034-b723cf961d3e", "alt": "A calm shoreline with gentle waves at sunset" },
+    { "title": "Last light", "image": "photo-1500375592092-40eb2168fd21", "alt": "Ocean waves rolling toward the shore at dusk" }
+  ],
+  "adventures": [
+    {
+      "title": "Above the treeline",
+      "kicker": "Mountains",
+      "copy": "Cold air, a long view, and the kind of quiet you only find on the way up.",
+      "image": "photo-1464822759023-fed622ff2c3b",
+      "alt": "Snow-capped mountains above a calm lake"
+    },
+    {
+      "title": "The quiet route",
+      "kicker": "Water",
+      "copy": "Slow water, limestone cliffs, and a boat going nowhere in particular.",
+      "image": "photo-1504457047772-27faf1c00561",
+      "alt": "A wooden boat on a mirror-still lake beneath limestone cliffs"
+    },
+    {
+      "title": "Miles of nothing",
+      "kicker": "Road",
+      "copy": "An empty road, red rock, and no reason to hurry the drive.",
+      "image": "photo-1500530855697-b586d89ba3ee",
+      "alt": "An empty road winding through red rock desert"
+    },
+    {
+      "title": "Under the surface",
+      "kicker": "Water",
+      "copy": "A different world below the swell — weightless, blue, and completely elsewhere.",
+      "image": "photo-1544551763-46a013bb70d5",
+      "alt": "A diver surrounded by a school of yellow fish"
+    },
+    {
+      "title": "Salt and swell",
+      "kicker": "Sea",
+      "copy": "The moment before the wave breaks is its own kind of still.",
+      "image": "photo-1502680390469-be75c86b636f",
+      "alt": "A surfer riding inside a turquoise wave"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Anime corner",
+      "kicker": "Stories in frames",
+      "short": "Series, characters, and the art of getting lost in another world.",
+      "copy": "Long-running stories, dramatic frames, and worlds worth disappearing into for a while. The corner of the site where the fan takes over.",
+      "tags": ["Series", "Characters", "Genres"],
+      "accent": "#A78BFA",
+      "image": "photo-1542051841857-5f90071e7989",
+      "alt": "Neon signs lighting a busy city street at night"
+    },
+    {
+      "name": "Basketball zone",
+      "kicker": "Courts and culture",
+      "short": "Pickup games, clean shots, and the culture around the game.",
+      "copy": "A good game, a clean shot, and the easy rhythm of a court. Basketball sits somewhere between hobby and habit.",
+      "tags": ["Pickup games", "Courts", "Culture"],
+      "accent": "#F59E0B",
+      "image": "photo-1519861531473-9200262188bf",
+      "alt": "A worn basketball resting on an outdoor court"
+    },
+    {
+      "name": "Kitchen stories",
+      "kicker": "Home cooking",
+      "short": "Simple ingredients, familiar dishes, and experiments worth repeating.",
+      "copy": "The quiet ritual of cooking: prepping, tasting, adjusting, and gathering around whatever comes out of the kitchen.",
+      "tags": ["Home cooking", "Plates", "Experiments"],
+      "accent": "#FB923C",
+      "image": "photo-1466637574441-749b8f19452f",
+      "alt": "Fresh vegetables and eggs arranged on a wooden board"
+    },
+    {
+      "name": "Elsewhere",
+      "kicker": "Everything after",
+      "short": "Detours, discoveries, and whatever the next scroll turns up.",
+      "copy": "Not every interest needs its own section. This is the rest of it — the detours, the small obsessions, and the things still being discovered.",
+      "tags": ["Detours", "Everyday", "Discoveries"],
+      "accent": "#38BDF8",
+      "image": "photo-1519681393784-d120267933ba",
+      "alt": "The Milky Way above a dark mountain ridge"
+    }
+  ],
+  "posts": [
+    {
+      "category": "On the feed",
+      "title": "Everyday frames",
+      "copy": "Photos, clips, and the small moments in between — shared as they happen.",
+      "image": "photo-1502920917128-1aa500764cbd",
+      "alt": "A camera resting on a plain background"
+    },
+    {
+      "category": "Life at sea",
+      "title": "From the deck",
+      "copy": "A working life with an ever-changing view.",
+      "image": "photo-1578575437130-527eed3abbec",
+      "alt": "A container ship loaded with cargo at a port"
+    },
+    {
+      "category": "Off the clock",
+      "title": "Court, kitchen & everything after",
+      "copy": "The hobbies, detours, and quiet rituals between voyages.",
+      "image": "photo-1518063319789-7217e6706b04",
+      "alt": "A basketball hoop against a blue sky"
+    }
+  ],
+  "gallery": [
+    { "id": "photo-1578575437130-527eed3abbec", "category": "sea", "label": "At sea", "title": "Working water", "alt": "A container ship loaded with cargo at a port", "ar": 0.8 },
+    { "id": "photo-1476514525535-07fb3b4ae5f1", "category": "sea", "label": "At sea", "title": "The bow", "alt": "The bow of a wooden boat pointing down a still lake", "ar": 0.75 },
+    { "id": "photo-1494412574643-ff11b0a5c1c3", "category": "sea", "label": "At sea", "title": "Port of call", "alt": "An aerial view of stacked shipping containers and cranes", "ar": 1.33 },
+    { "id": "photo-1511895426328-dc8714191300", "category": "family", "label": "Family", "title": "Together", "alt": "Silhouettes of a group standing together by the sea at sunset", "ar": 1.5 },
+    { "id": "photo-1441974231531-c6227db76b6e", "category": "family", "label": "Family", "title": "Quiet ground", "alt": "Sunlight falling through a tall green forest", "ar": 0.8 },
+    { "id": "photo-1464822759023-fed622ff2c3b", "category": "adventure", "label": "Adventures", "title": "Above the treeline", "alt": "Snow-capped mountains above a calm lake", "ar": 1.5 },
+    { "id": "photo-1504457047772-27faf1c00561", "category": "adventure", "label": "Adventures", "title": "The quiet route", "alt": "A wooden boat on a mirror-still lake beneath limestone cliffs", "ar": 0.8 },
+    { "id": "photo-1500530855697-b586d89ba3ee", "category": "adventure", "label": "Adventures", "title": "Miles of nothing", "alt": "An empty road winding through red rock desert", "ar": 0.75 },
+    { "id": "photo-1544551763-46a013bb70d5", "category": "adventure", "label": "Adventures", "title": "Under the surface", "alt": "A diver surrounded by a school of yellow fish", "ar": 1.5 },
+    { "id": "photo-1466637574441-749b8f19452f", "category": "food", "label": "Food", "title": "Mise en place", "alt": "Fresh vegetables and eggs arranged on a wooden board", "ar": 1.33 },
+    { "id": "photo-1504674900247-0877df9cc836", "category": "food", "label": "Food", "title": "The table", "alt": "Plates of home-cooked food on a dark table", "ar": 1.5 },
+    { "id": "photo-1519861531473-9200262188bf", "category": "basketball", "label": "Basketball", "title": "Game day", "alt": "A worn basketball resting on an outdoor court", "ar": 0.8 },
+    { "id": "photo-1542051841857-5f90071e7989", "category": "anime", "label": "Anime", "title": "After dark", "alt": "Neon signs lighting a busy city street at night", "ar": 0.75 },
+    { "id": "photo-1519681393784-d120267933ba", "category": "personal", "label": "Personal", "title": "Night sky", "alt": "The Milky Way above a dark mountain ridge", "ar": 1.5 },
+    { "id": "photo-1502920917128-1aa500764cbd", "category": "personal", "label": "Personal", "title": "The lens", "alt": "A camera resting on a plain background", "ar": 1 },
+    { "id": "photo-1500375592092-40eb2168fd21", "category": "sea", "label": "At sea", "title": "Last light", "alt": "Ocean waves rolling toward the shore at dusk", "ar": 1.33 }
+  ],
+  "timeline": [
+    { "chapter": "01", "kicker": "Chapter 01 · Undated", "title": "The sea", "copy": "A working life shaped by tides, long watches, and horizons that keep moving.", "image": "photo-1578575437130-527eed3abbec", "alt": "A container ship loaded with cargo at a port" },
+    { "chapter": "02", "kicker": "Chapter 02 · Undated", "title": "Coming home", "copy": "The best part of any voyage: the people waiting on the other side.", "image": "photo-1511895426328-dc8714191300", "alt": "Silhouettes of a group standing together by the sea at sunset" },
+    { "chapter": "03", "kicker": "Chapter 03 · Undated", "title": "The lens", "copy": "A habit of framing everyday life and sharing it, one post at a time.", "image": "photo-1502920917128-1aa500764cbd", "alt": "A camera resting on a plain background" },
+    { "chapter": "04", "kicker": "Chapter 04 · Undated", "title": "The court", "copy": "Pickup games, buzzer-beaters, and the easy language of basketball.", "image": "photo-1519861531473-9200262188bf", "alt": "A worn basketball resting on an outdoor court" },
+    { "chapter": "05", "kicker": "Chapter 05 · Undated", "title": "The table", "copy": "Cooking as a way to slow down, gather, and try something new.", "image": "photo-1466637574441-749b8f19452f", "alt": "Fresh vegetables and eggs arranged on a wooden board" },
+    { "chapter": "06", "kicker": "Chapter 06 · Undated", "title": "The next horizon", "copy": "Still writing. Still collecting moments. The story is far from finished.", "image": "photo-1500375592092-40eb2168fd21", "alt": "Ocean waves rolling toward the shore at dusk" }
+  ]
+}
