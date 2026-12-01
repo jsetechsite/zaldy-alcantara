@@ -41,6 +41,10 @@ html.is-locked {
   overflow: hidden
 }
 
+html.is-lb-locked {
+  overflow: hidden
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -1908,6 +1912,11 @@ ol {
 
 .gallery__item[hidden] {
   display: none !important
+}
+
+.gallery__item:focus-visible {
+  outline: 2px solid var(--ocean);
+  outline-offset: 3px
 }
 
 .gallery__item img {

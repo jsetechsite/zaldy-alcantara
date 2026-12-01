@@ -250,6 +250,8 @@ function getPhotoUrl(it, width){
 }
 
 // ==== Gallery filtering ====
+const galleryState = { items: [] }
+
 function initGallery(){
   const gallery = qs('#gallery')
   const filters = qsa('.filter')
@@ -271,9 +273,10 @@ function initGallery(){
   }
 
   function render(f='all'){
-    const items = data.gallery.filter(it => f === 'all' || it.category === f)
+    const items = (data.gallery || []).filter(it => f === 'all' || it.category === f)
+    galleryState.items = items
     gallery.innerHTML = ''
-    items.forEach(it => {
+    items.forEach((it, index) => {
       const ar = it.ar || 1
       const width = Math.round(500*ar)
       // Check for local photo override
@@ -285,16 +288,15 @@ function initGallery(){
       }
       const card = ce('div', {
         className: 'gallery__item',
-        innerHTML: `<img src="${imgSrc}" alt="${it.alt}" loading="lazy"><span class="gallery__tag">${it.label}</span><span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>`
+        innerHTML: `<img src="${imgSrc}" alt="${it.alt}" loading="lazy" decoding="async"><span class="gallery__tag">${it.label}</span><span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>`
       })
+      card.dataset.index = String(index)
+      card.tabIndex = 0
+      card.setAttribute('role', 'button')
+      card.setAttribute('aria-label', `Open ${it.title || it.label || 'photo'} in the image viewer`)
       gallery.appendChild(card)
     })
     qs('#archive-count').textContent = `${items.length} frames`
-
-    // (re)bind lightbox clicks on the freshly rendered images
-    qsa('.gallery__item img', gallery).forEach((img, i) => {
-      img.addEventListener('click', () => openLightbox(i, items))
-    })
   }
   render()
 
@@ -306,57 +308,145 @@ function initGallery(){
 }
 
 // ==== Lightbox ====
-function openLightbox(startIdx, items){
+function initLightbox(){
   const lb = qs('#lightbox')
-  if(!lb){ console.error('lightbox not found'); return }
-  lb.classList.add('is-open')
-  lb.setAttribute('aria-hidden', 'false')
-  lb.setAttribute('inert', 'false')
+  if(!lb) return
 
-  let arr = items || data.gallery
-  let idx = startIdx % arr.length
-  const chosen = arr[idx]
+  const img = qs('#lb-img', lb)
+  const cat = qs('#lb-cat', lb)
+  const title = qs('#lb-title', lb)
+  const count = qs('#lb-count', lb)
+  const btnClose = qs('#lb-close', lb)
+  const btnPrev = qs('#lb-prev', lb)
+  const btnNext = qs('#lb-next', lb)
+  const gallery = qs('#gallery')
 
-  qs('#lb-img').src = getPhotoUrl(chosen)
-  qs('#lb-img').alt = chosen.alt
-  qs('#lb-cat').textContent = chosen.label
-  qs('#lb-title').textContent = chosen.title
-  qs('#lb-count').textContent = `#${idx+1} of ${arr.length}`
+  let items = []
+  let idx = 0
+  let isOpen = false
+  let lastTrigger = null
 
-  function updateNav(){
-    qs('#lb-prev').disabled = idx === 0
-    qs('#lb-next').disabled = idx === arr.length - 1
+  function preload(i){
+    const it = items[(items.length + i) % items.length]
+    if(!it) return
+    const src = getPhotoUrl(it, 1400)
+    if(!src) return
+    const im = new Image()
+    im.src = src
   }
-  updateNav()
+
+  function paint(){
+    const it = items[idx]
+    if(!it) return
+    img.src = getPhotoUrl(it, 1600)
+    img.alt = it.alt || ''
+    cat.textContent = it.label || ''
+    title.textContent = it.title || ''
+    count.textContent = `#${idx + 1} of ${items.length}`
+    preload(idx - 1)
+    preload(idx + 1)
+  }
+
+  function open(startIdx, list, trigger){
+    const nextItems = (list && list.length) ? list : (data.gallery || [])
+    if(!nextItems.length) return
+    items = nextItems
+    idx = ((startIdx % items.length) + items.length) % items.length
+    lastTrigger = trigger || null
+    isOpen = true
+
+    // `inert` is a boolean attribute: set the property, never the string "false"
+    lb.inert = false
+    lb.setAttribute('aria-hidden', 'false')
+    lb.classList.add('is-open')
+    document.documentElement.classList.add('is-lb-locked')
+    paint()
+
+    // Force the new styles to apply (the dialog transitions from visibility:hidden)
+    // before moving focus inside it.
+    void lb.offsetWidth
+    btnClose.focus({ preventScroll: true })
+  }
+
+  function close(){
+    if(!isOpen) return
+    isOpen = false
+    lb.classList.remove('is-open')
+
+    // Move focus out before making the dialog inert / aria-hidden
+    if(lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus()
+    lastTrigger = null
+
+    lb.inert = true
+    lb.setAttribute('aria-hidden', 'true')
+    document.documentElement.classList.remove('is-lb-locked')
+  }
 
   function show(i){
-    idx = (arr.length + i) % arr.length
-    const it = arr[idx]
-    qs('#lb-img').src = getPhotoUrl(it)
-    qs('#lb-img').alt = it.alt
-    qs('#lb-cat').textContent = it.label
-    qs('#lb-title').textContent = it.title
-    qs('#lb-count').textContent = `#${idx+1} of ${arr.length}`
-    updateNav()
+    if(!items.length) return
+    idx = ((i % items.length) + items.length) % items.length
+    paint()
   }
 
-  qs('#lb-next').onclick = ()=> show(idx+1)
-  qs('#lb-prev').onclick = ()=> show(idx-1)
-  qs('#lb-close').onclick = ()=> closeLightbox()
-  qs('#lightbox').onclick = e=>{
-    if(e.target===e.currentTarget) closeLightbox()
-  }
-  function closeLightbox(){
-    lb.classList.remove('is-open')
-    lb.setAttribute('aria-hidden', 'true')
-    lb.setAttribute('inert', 'true')
+  btnNext.addEventListener('click', ()=> show(idx + 1))
+  btnPrev.addEventListener('click', ()=> show(idx - 1))
+  btnClose.addEventListener('click', close)
+  lb.addEventListener('click', e=>{
+    if(e.target === e.currentTarget) close()
+  })
+
+  // Delegated open handlers survive gallery re-renders (filter changes)
+  if(gallery){
+    gallery.addEventListener('click', e=>{
+      const card = e.target.closest('.gallery__item')
+      if(!card || !gallery.contains(card)) return
+      const i = Number(card.dataset.index)
+      if(Number.isNaN(i)) return
+      open(i, galleryState.items, card)
+    })
+    gallery.addEventListener('keydown', e=>{
+      if(e.key !== 'Enter' && e.key !== ' ') return
+      const card = e.target.closest('.gallery__item')
+      if(!card) return
+      e.preventDefault()
+      const i = Number(card.dataset.index)
+      if(Number.isNaN(i)) return
+      open(i, galleryState.items, card)
+    })
   }
 
   document.addEventListener('keydown', e=>{
-    if(!lb.classList.contains('is-open')) return
-    if(e.key==='Escape') closeLightbox()
-    if(e.key==='ArrowRight') show(idx+1)
-    if(e.key==='ArrowLeft') show(idx-1)
+    if(!isOpen) return
+    if(e.key === 'Escape'){
+      e.preventDefault()
+      close()
+    } else if(e.key === 'ArrowRight'){
+      e.preventDefault()
+      show(idx + 1)
+    } else if(e.key === 'ArrowLeft'){
+      e.preventDefault()
+      show(idx - 1)
+    } else if(e.key === 'Tab'){
+      const focusables = [btnClose, btnPrev, btnNext].filter(el=> el && !el.disabled)
+      if(!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+
+      // If focus escaped the dialog, pull it back in.
+      if(!lb.contains(document.activeElement)){
+        e.preventDefault()
+        first.focus()
+        return
+      }
+
+      if(e.shiftKey && document.activeElement === first){
+        e.preventDefault()
+        last.focus()
+      } else if(!e.shiftKey && document.activeElement === last){
+        e.preventDefault()
+        first.focus()
+      }
+    }
   })
 }
 
@@ -466,6 +556,21 @@ function initMobileMenu(){
 // ==== Year footer ====
 document.getElementById('year').textContent = new Date().getFullYear()
 
+// ==== Service worker (app-shell + runtime caching) ====
+function initServiceWorker(){
+  if(!('serviceWorker' in navigator)) return
+  if(location.protocol !== 'http:' && location.protocol !== 'https:'){
+    // Service workers are not available on file:// — open the site through a server
+    console.info('[sw] skipped: service workers require http(s)')
+    return
+  }
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(err=>{
+      console.warn('[sw] registration failed', err)
+    })
+  })
+}
+
 // ==== Reduced motion ====
 if(prefersReduced){document.documentElement.classList.add('reduced')}
 
@@ -484,8 +589,10 @@ async function init(){
   initRoles();
   initPosts();
   initGallery();
+  initLightbox();
   initTimeline();
   initScrollProgress();
+  initServiceWorker();
 
   // GSAP ScrollTrigger init
   gsap.registerPlugin(ScrollTrigger);
